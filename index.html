@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>County centers for the developmentally disabled in Nebraska | Nebraska Journalism AI Workshop</title>
+  <meta name="claude:search" content="A data app showing the state-licensed centers for the developmentally disabled (CDD) in each Nebraska county, from the state's monthly roster: how many, their licensed beds, who runs them, and change since the last roster. Includes all 93 counties. Minimal black-and-white styling with sortable tables and CSV downloads.">
+  <meta name="description" content="The licensed centers for people with developmental disabilities in each Nebraska county, their beds, and how they change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the data</a>
+  <header class="site">
+    <div class="wrap"><a class="wordmark" href="https://nebraska-journalism-ai.github.io/">Nebraska Journalism AI Workshop</a></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Where are the licensed homes for people with developmental disabilities?</h1>
+    <p class="lede">State-licensed centers for the developmentally disabled and their beds, by county and city, from the state's monthly roster. Built for local newsrooms covering disability services and the providers that run them.</p>
+
+    <section aria-labelledby="state-h" class="statewide">
+      <h2 id="state-h" class="visually-hidden">Statewide</h2>
+      <div class="stats" id="statewide"></div>
+    </section>
+
+    <section aria-labelledby="pick-h" class="controls">
+      <h2 id="pick-h">Pick a place</h2>
+      <div class="row">
+        <label for="search">Search counties and cities</label>
+        <input id="search" type="search" placeholder="Type a county or city, like Box Butte or Alliance" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="county">County</label>
+        <select id="county"><option value="">All counties</option></select>
+      </div>
+    </section>
+
+    <section aria-live="polite" id="view"></section>
+
+    <section class="downloads" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <ul>
+        <li><button type="button" id="dl-view">What you're looking at (CSV)</button></li>
+        <li><a href="data/latest.csv" download>Every center in the newest roster (CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the data</h2>
+      <p id="asof"></p>
+      <ul>
+        <li><strong>Centers for the developmentally disabled</strong> are residential homes licensed by the state for people with intellectual and developmental disabilities. Most are small group homes run by service providers.</li>
+        <li><strong>Licensed beds</strong> is the capacity on the center's license, not how many people live there.</li>
+        <li><strong>Opened and closed</strong> compare license numbers between the two newest rosters.</li>
+        <li>This roster counts licensed centers only. It is not a count of everyone who gets disability services.</li>
+        <li>The roster is a PDF that the Workshop parses each month; parsing errors are possible. Check a surprising number against the <a href="https://dhhs.ne.gov/licensure/Documents/CDD%20Facility%20Roster.pdf">state's roster</a> before you publish it.</li>
+      </ul>
+      <p>Source: Nebraska Department of Health and Human Services, Center for the Developmentally Disabled Facility Roster. Data and code: <a href="https://github.com/nebraska-journalism-ai/dhhs-centers-for-developmentally-disabled-roster">dhhs-centers-for-developmentally-disabled-roster</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Nebraska Journalism AI Workshop</p>
+      <p>Open data and tools for Nebraska newsrooms.</p>
+      <p>In partnership with the College of Journalism and Mass Communications, University of Nebraska&ndash;Lincoln.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
